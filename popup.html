@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CleanRoute Settings</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      width: 320px;
+      margin: 0;
+      padding: 15px;
+      background: #f9fafb;
+      color: #333;
+    }
+
+    h2 {
+      font-size: 16px;
+      margin: 0 0 15px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 40px;
+      height: 22px;
+    }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-color: #ccc;
+      transition: .4s;
+      border-radius: 22px;
+    }
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 16px;
+      width: 16px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: .4s;
+      border-radius: 50%;
+    }
+    input:checked + .slider { background-color: #10b981; }
+    input:checked + .slider:before { transform: translateX(18px); }
+
+    #strictSection {
+      background: #fff;
+      padding: 10px;
+      border-radius: 8px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+      margin-bottom: 14px;
+      transition: opacity 0.3s;
+    }
+    .strict-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .strict-row h3 {
+      font-size: 13px;
+      margin: 0;
+      color: #4b5563;
+    }
+    #strictSection input:checked + .slider { background-color: #ef4444; }
+    #strictLabel {
+      font-size: 11px;
+      margin-top: 6px;
+      color: #6b7280;
+      display: block;
+    }
+
+    .section {
+      margin-bottom: 14px;
+      background: #fff;
+      padding: 10px;
+      border-radius: 8px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+    .section h3 {
+      font-size: 13px;
+      margin: 0 0 8px 0;
+      color: #4b5563;
+    }
+    .input-group {
+      display: flex;
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+    input[type="text"] {
+      flex: 1;
+      padding: 6px;
+      border: 1px solid #d1d5db;
+      border-radius: 4px;
+      font-size: 12px;
+    }
+    input[type="text"]:focus {
+      outline: none;
+      border-color: #3b82f6;
+    }
+    button {
+      padding: 6px 10px;
+      border: none;
+      border-radius: 4px;
+      background: #3b82f6;
+      color: white;
+      cursor: pointer;
+      font-size: 12px;
+    }
+    button:hover { background: #2563eb; }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      max-height: 120px;
+      overflow-y: auto;
+    }
+    li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      padding: 5px 0;
+      border-bottom: 1px solid #f3f4f6;
+    }
+    li:last-child { border-bottom: none; }
+    .btn-remove {
+      background: #ef4444;
+      padding: 3px 6px;
+      font-size: 10px;
+      flex-shrink: 0;
+    }
+    .btn-remove:hover { background: #dc2626; }
+  </style>
+</head>
+<body>
+
+  <h2>
+    <span>CleanRoute</span>
+    <label class="switch">
+      <input type="checkbox" id="toggleStatus">
+      <span class="slider"></span>
+    </label>
+  </h2>
+
+  <div id="strictSection">
+    <div class="strict-row">
+      <h3>⚡ Super Strict Mode</h3>
+      <label class="switch">
+        <input type="checkbox" id="toggleStrict">
+        <span class="slider"></span>
+      </label>
+    </div>
+    <span id="strictLabel"></span>
+  </div>
+  
+  <div class="section" style="text-align: center;">
+    <h3>🚫 Blocked on this page</h3>
+    <div style="font-size: 28px; font-weight: bold; color: #ef4444;" id="blockCountDisplay">0</div>
+    <div style="font-size: 10px; color: #6b7280; margin-top: 4px;">(resets when you navigate)</div>
+  </div>
+
+  <div class="section">
+    <h3>Whitelisted Sites</h3>
+    <div class="input-group">
+      <input type="text" id="whitelistInput" placeholder="e.g. claude.ai">
+      <button id="addWhitelist">Add</button>
+    </div>
+    <ul id="whitelistContainer"></ul>
+  </div>
+
+  <div class="section">
+    <h3>Blacklisted Sites</h3>
+    <div class="input-group">
+      <input type="text" id="blacklistInput" placeholder="e.g. spam-site.com">
+      <button id="addBlacklist">Add</button>
+    </div>
+    <ul id="blacklistContainer"></ul>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "CleanRoute Website",
+  "description": "Every time you click something and it opens a sketchy ad tab out of nowhere, this extension kills it instantly before it even loads. No more interruptions, just watch your anime in peace.",
+  "version": "1.5",
+  "permissions": [
+    "declarativeNetRequest",
+    "declarativeNetRequestFeedback",
+    "storage",
+    "tabs",
+    "webNavigation"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "CleanRoute Settings",
+    "default_icon": {
+      "16": "icon16.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  }
+}
